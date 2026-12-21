@@ -1,33 +1,97 @@
-# ContextKnapsackLab
+<h1 align="center">ContextKnapsackLab</h1>
 
-[![CI](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml)
+<p align="center"><strong>Choose the highest-utility context that actually fits.</strong></p>
 
-**Select the most useful context within a measured token budget.**
+<p align="center">
+  <a href="https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB">
+  <a href="LICENSE"><img alt="License: 0BSD" src="https://img.shields.io/badge/License-0BSD-27A07D"></a>
+</p>
 
-![Actual fixture results](assets/demo.svg)
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+<p align="center"><img src="assets/demo.svg" alt="Actual local verification results" width="850"></p>
 
-## Why
+## Install
 
-Greedy value-per-token ranking can miss the best feasible pack. Integer 0/1 knapsack maximizes declared utility while retaining required chunks.
+Requires Python 3.11+. Install from source:
+
+```bash
+git clone https://github.com/llwwx/ContextKnapsackLab.git
+cd ContextKnapsackLab
+python -m pip install .
+```
+
+## What problem does it solve?
+
+An agent has more context than its token budget permits: retrieved passages, memory, tool results and protected instructions. Greedy selection by value-to-token ratio may waste capacity. ContextKnapsackLab solves the integer 0/1 knapsack problem exactly, reserving mandatory context first.
+
+**No model calls, tokenizers, GPU, API keys or third-party runtime dependencies.** You supply measured token counts and utility scores.
+
+| Capability | Behavior |
+| --- | --- |
+| Required context | Reserved before optional chunks are considered |
+| Exact optimization | Maximize total supplied utility under the budget |
+| Deterministic results | Equal utility prefers fewer tokens, then lexicographically smallest sorted IDs |
+| Machine-readable evidence | Selected/omitted IDs, used and unused budget, and infeasibility reports |
 
 ## Quick start
 
-Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
-
 ```bash
-python -m pip install .
-contextknapsacklab examples/clean.json
+contextknapsacklab examples/clean.json --json
 contextknapsacklab examples/flagged.json --json
 ```
 
-Or run without installing: `python contextknapsacklab.py examples/clean.json`.
+Without installing the CLI, you can run `python contextknapsacklab.py examples/clean.json --json`.
+
+### Worked example: why greedy selection loses
+
+The [clean fixture](examples/clean.json) uses a 10-token budget and this set of chunks:
+
+| Chunk ID | Tokens | Utility | Required |
+| --- | ---: | ---: | :---: |
+| required | 1 | 0 | Yes |
+| A | 5 | 9 | No |
+| B | 4 | 7 | No |
+| C | 3 | 6 | No |
+
+Ranking by utility per token picks C, then A: utility 15, leaving one unused token. The exact solver selects A and B instead: utility 16 and no wasted capacity.
+
+Actual output:
+
+```json
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "budget": 10,
+    "used_tokens": 10,
+    "unused_tokens": 0,
+    "total_value": 16
+  },
+  "details": {
+    "selected": ["A", "B", "required"],
+    "omitted": ["C"]
+  }
+}
+```
+
+When required chunks alone exceed the budget, the [flagged fixture](examples/flagged.json) produces a clear negative result: required_tokens=2 for budget=1 and `ok=false`. Both exact reports are available in [examples/](examples/).
 
 ## Input contract
 
-budget: integer up to 100000; chunks: unique id, positive integer tokens, nonnegative integer value, optional required boolean. Maximum 200 chunks and 2 million effective candidate-budget states, calculated after required tokens and infeasible/zero-utility chunks are removed and capped by the total candidate cost. Ties prefer fewer used tokens, then lexicographically smallest sorted selected IDs. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
-The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+| Field | Type and limits |
+| --- | --- |
+| `budget` | Integer, 0–100,000 |
+| `chunks` | Array, at most 200 rows |
+| `chunks[].id` | Unique nonempty string |
+| `chunks[].tokens` | Positive integer, 1–100,000 |
+| `chunks[].value` | Nonnegative integer, 0–1,000,000 |
+| `chunks[].required` | Optional Boolean, false by default |
+
+The solver also caps the effective optional-candidate budget state count at two million. Required, impossible and zero-utility chunks do not expand the dynamic-programming search; the search budget is capped by the combined candidate cost.
+
+## Python API
 
 ```python
 import json
@@ -36,41 +100,26 @@ from contextknapsacklab import analyze
 
 path = Path("examples/clean.json")
 result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
-print(result["summary"])
+if result["ok"]:
+    selected = set(result["details"]["selected"])
+    print(selected)
 ```
 
-## Real outputs (synthetic inputs)
+Use selected IDs to reconstruct context in your application's desired order. The report sorts IDs for determinism rather than imposing a prompt order.
 
-### Clean fixture
+## Exit codes and scope
 
-```text
-budget: 10
-used_tokens: 10
-unused_tokens: 0
-total_value: 16
-exit: 0
-```
-### Flagged fixture
+| Exit | Meaning |
+| --- | --- |
+| 0 | Feasible optimal selection found |
+| 1 | Required context exceeds the budget |
+| 2 | Invalid input or exact-DP limit exceeded |
 
-```text
-budget: 1
-required_tokens: 2
-exit: 1
-```
+This is a budget optimization tool, not a semantic ranking model. It does not estimate token counts, verify that a protected chunk is sufficient, or infer utility. The optimization assumes independent indivisible chunks and additive supplied utility. The underlying knapsack algorithm is established; related tools include [ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/). This implementation focuses on mandatory context, reproducible ties, and explicit feasibility checks.
 
+The tests include exhaustive small-instance oracles for objective, feasibility and tie rules, along with real CLI acceptance checks.
 
-Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
-Use `--json` for automation; reports are also committed in `examples/`.
-
-## Related projects
-
-[ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/) also offers knapsack selection. This implementation emphasizes mandatory context, feasibility failures and deterministic tie rules. The optimization method itself is established.
-
-## Limits
-
-Values and token counts are supplied by the caller. No language-model judgement or token counting is performed.
-
-## Development
+## Development and verification
 
 ```bash
 python -m unittest discover -s tests -v
@@ -78,5 +127,6 @@ python -m pip install build
 python -m build
 ```
 
-The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
-No remote services or physical devices are required. Licensed 0BSD.
+[GitHub Actions](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml) checks builds and tests on Linux, Windows, and macOS. See [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md), and the [0BSD license](LICENSE).
+
+Issues with reproducible counterexamples are welcome; please do not share private datasets, keys, or sensitive artifacts.
