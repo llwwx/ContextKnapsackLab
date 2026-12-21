@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "budget": 10,
+    "used_tokens": 10,
+    "unused_tokens": 0,
+    "total_value": 16
+  },
+  "details": {
+    "selected": [
+      "A",
+      "B",
+      "required"
+    ],
+    "omitted": [
+      "C"
+    ]
+  }
+}

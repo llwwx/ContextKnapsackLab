@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "budget": 1,
+    "required_tokens": 2
+  },
+  "details": {
+    "reason": "required chunks exceed budget"
+  }
+}

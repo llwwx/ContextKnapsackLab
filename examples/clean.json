@@ -1,0 +1,26 @@
+{
+  "budget": 10,
+  "chunks": [
+    {
+      "id": "required",
+      "tokens": 1,
+      "value": 0,
+      "required": true
+    },
+    {
+      "id": "A",
+      "tokens": 5,
+      "value": 9
+    },
+    {
+      "id": "B",
+      "tokens": 4,
+      "value": 7
+    },
+    {
+      "id": "C",
+      "tokens": 3,
+      "value": 6
+    }
+  ]
+}
