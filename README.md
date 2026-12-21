@@ -1,5 +1,7 @@
 # ContextKnapsackLab
 
+[![CI](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml)
+
 **Select the most useful context within a measured token budget.**
 
 ![Actual fixture results](assets/demo.svg)
