@@ -26,7 +26,7 @@ Or run without installing: `python contextknapsacklab.py examples/clean.json`.
 
 ## Input contract
 
-budget: integer up to 100000; chunks: unique id, positive integer tokens, nonnegative integer value, optional required boolean. Maximum 200 chunks and 2 million chunk-budget states. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
+budget: integer up to 100000; chunks: unique id, positive integer tokens, nonnegative integer value, optional required boolean. Maximum 200 chunks and 2 million effective candidate-budget states, calculated after required tokens and infeasible/zero-utility chunks are removed and capped by the total candidate cost. Ties prefer fewer used tokens, then lexicographically smallest sorted selected IDs. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
 The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
 
 ```python

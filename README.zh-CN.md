@@ -12,3 +12,5 @@ contextknapsacklab examples/flagged.json --json
 
 输出 JSON 中的 summary 是摘要、details 是具体结果；退出码 0 为通过、1 为发现问题、2 为输入有误。示例和实际结果均在 examples/。
 输入字段和方法边界见 [英文完整 README](README.md)。测试命令：`python -m unittest discover -s tests -v`。
+
+在总效用相同时优先使用较少 token，再以 ID 字典序确定唯一结果。计算上限按扣除必选块后真实可行的候选状态数计算，大预算、小候选集不会被误拒。

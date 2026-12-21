@@ -81,3 +81,62 @@ class AcceptanceTest(unittest.TestCase):
             )
             actual = analyze({"budget": budget, "chunks": chunks}, ROOT)
             self.assertEqual(actual["summary"]["total_value"], expected)
+
+    def test_large_budget_required_chunks_do_not_consume_dp_states(self):
+        chunks = [{"id": str(i), "tokens": 5, "value": 1, "required": True} for i in range(198)]
+        chunks += [
+            {"id": "zero", "tokens": 1, "value": 0},
+            {"id": "small", "tokens": 1, "value": 2},
+        ]
+        r = analyze({"budget": 100000, "chunks": chunks}, ROOT)
+        self.assertEqual(r["summary"]["used_tokens"], 991)
+        self.assertEqual(r["summary"]["total_value"], 200)
+        self.assertEqual(r["details"]["omitted"], ["zero"])
+
+    def test_effective_budget_is_bounded_by_sum_of_candidate_costs(self):
+        chunks = [{"id": str(i), "tokens": 2, "value": 1} for i in range(200)]
+        r = analyze({"budget": 100000, "chunks": chunks}, ROOT)
+        self.assertEqual(r["summary"]["used_tokens"], 400)
+        self.assertEqual(r["summary"]["total_value"], 200)
+        self.assertEqual(r["details"]["omitted"], [])
+
+    def test_compute_limit_still_rejects_expensive_problem(self):
+        chunks = [{"id": str(i), "tokens": 100000, "value": 1} for i in range(200)]
+        with self.assertRaisesRegex(ValueError, "exact DP limit"):
+            analyze({"budget": 100000, "chunks": chunks}, ROOT)
+
+    def test_required_constraints_and_all_tie_rules_against_oracle(self):
+        import random
+        from itertools import combinations
+
+        rng = random.Random(231)
+        for _ in range(80):
+            chunks = [
+                {
+                    "id": str(i),
+                    "tokens": rng.randint(1, 6),
+                    "value": rng.randint(0, 6),
+                    "required": rng.choice([False, False, True]),
+                }
+                for i in range(7)
+            ]
+            budget = rng.randint(0, 20)
+            feasible = []
+            required = {c["id"] for c in chunks if c["required"]}
+            for n in range(len(chunks) + 1):
+                for subset in combinations(chunks, n):
+                    ids = tuple(sorted(c["id"] for c in subset))
+                    cost = sum(c["tokens"] for c in subset)
+                    if cost <= budget and required.issubset(ids):
+                        value = sum(c["value"] for c in subset)
+                        feasible.append((-value, cost, ids))
+            actual = analyze({"budget": budget, "chunks": chunks}, ROOT)
+            rng.shuffle(chunks)
+            self.assertEqual(actual, analyze({"budget": budget, "chunks": chunks}, ROOT))
+            if not feasible:
+                self.assertFalse(actual["ok"])
+            else:
+                value, cost, ids = min(feasible)
+                self.assertEqual(actual["summary"]["total_value"], -value)
+                self.assertEqual(actual["summary"]["used_tokens"], cost)
+                self.assertEqual(actual["details"]["selected"], list(ids))

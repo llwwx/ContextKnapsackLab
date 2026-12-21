@@ -54,7 +54,7 @@ TAGLINE = "Select the most useful context within a measured token budget."
 def analyze(data, base_dir):
     budget = integer(data["budget"], 0, 100000)
     rr = rows(data, "chunks")
-    if len(rr) > 200 or len(rr) * (budget + 1) > 2000000:
+    if len(rr) > 200:
         raise ValueError("input exceeds exact DP limit")
     seen = set()
     must = []
@@ -77,11 +77,18 @@ def analyze(data, base_dir):
             {"reason": "required chunks exceed budget"},
         )
     rem = budget - required_cost
+    # Required chunks, impossible optional chunks and zero-utility chunks
+    # do not create DP states. Positive token costs mean dropping a zero-value
+    # chunk strictly improves the secondary minimum-cost objective.
+    candidates = [(k, w, v) for k, w, v in optional if w <= rem and v > 0]
+    cap = min(rem, sum(w for _, w, _ in candidates))
+    if len(candidates) * (cap + 1) > 2000000:
+        raise ValueError("input exceeds exact DP limit")
     dp = {0: (0, ())}
-    for k, w, v in sorted(optional):
+    for k, w, v in sorted(candidates):
         for cost, (value, chosen) in list(dp.items()):
             target = cost + w
-            if target > rem:
+            if target > cap:
                 continue
             cand = (value + v, chosen + (k,))
             if (
