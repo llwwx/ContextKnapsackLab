@@ -1,18 +1,126 @@
-<h1 align="center">ContextKnapsackLab</h1>
+<div align="center">
 
-<p align="center"><strong>Choose the highest-utility context that actually fits.</strong></p>
+<img src="assets/banner.svg" alt="ContextKnapsackLab · Select the most useful context within a measured token budget." width="100%">
 
-<p align="center">
-  <a href="https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB">
-  <a href="LICENSE"><img alt="License: 0BSD" src="https://img.shields.io/badge/License-0BSD-27A07D"></a>
-</p>
+**Select the most useful context within a measured token budget.**
 
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
-<p align="center"><img src="assets/demo.svg" alt="Actual local verification results" width="850"></p>
+**English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml)
 
-## Install
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+</div>
+
+## Why ContextKnapsackLab?
+
+- Mandatory context exceeds the budget.
+- A large chunk crowds out a better pair.
+- A greedy selection wastes tokens.
+
+<img src="assets/concept.svg" alt="Compare clean and flagged examples · budget" width="100%">
+
+## Quick start
+
+Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
+
+```bash
+python contextknapsacklab.py examples/clean.json
+python -m pip install .
+contextknapsacklab examples/clean.json --json
+```
+
+The next command intentionally exits with code 1. Inspect the report to see why the example needs review.
+
+```bash
+contextknapsacklab examples/flagged.json
+```
+
+<img src="assets/demo.svg" alt="ContextKnapsackLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
+
+## How it works
+
+Select the most useful context within a measured token budget.
+
+## Integration
+
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
+
+```python
+import json
+from pathlib import Path
+from contextknapsacklab import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["chunks"][0]["tokens"] = 11
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+Expected summary
+
+```json
+{
+  "budget": 10,
+  "required_tokens": 11
+}
+```
+
+### CI check
+
+After installation, use a passing fixture for the job and save the JSON for inspection. Replace the path with your input to enforce the same check.
+
+```bash
+contextknapsacklab examples/clean.json --json > report.json
+```
+
+## Input and output
+
+The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
+
+| Input field | clean | flagged |
+| --- | --- | --- |
+| `budget` | `10` | `1` |
+| `chunks` | array (4) | array (1) |
+
+The report contains `schema_version`, a boolean `ok`, measures in `summary` and supporting evidence in `details`.
+
+| Summary field | clean | flagged |
+| --- | --- | --- |
+| `budget` | `10` | `1` |
+| `used_tokens` | `10` | — |
+| `unused_tokens` | `0` | — |
+| `total_value` | `16` | — |
+| `required_tokens` | — | `2` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## CLI reference
+
+```text
+contextknapsacklab [-h] [--version] [--json] input
+```
+
+Use `--json` for structured output, `--version` for the installed version and `-h` for help.
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | The input passed the configured check. |
+| 1 | A valid input needs review. Inspect `details`. |
+| 2 | Usage or input error. Read stderr before retrying. |
+
+## Scope and limits
+
+The field guide below describes the assumptions and edge cases for this calculation.
+
+## Field guide
+
+### Install
 
 Requires Python 3.11+. Install from source:
 
@@ -22,7 +130,7 @@ cd ContextKnapsackLab
 python -m pip install .
 ```
 
-## What problem does it solve?
+### What problem does it solve?
 
 An agent has more context than its token budget permits: retrieved passages, memory, tool results and protected instructions. Greedy selection by value-to-token ratio may waste capacity. ContextKnapsackLab solves the integer 0/1 knapsack problem exactly, reserving mandatory context first.
 
@@ -35,7 +143,7 @@ An agent has more context than its token budget permits: retrieved passages, mem
 | Deterministic results | Equal utility prefers fewer tokens, then lexicographically smallest sorted IDs |
 | Machine-readable evidence | Selected/omitted IDs, used and unused budget, and infeasibility reports |
 
-## Quick start
+### Quick start
 
 ```bash
 contextknapsacklab examples/clean.json --json
@@ -78,7 +186,7 @@ Actual output:
 
 When required chunks alone exceed the budget, the [flagged fixture](examples/flagged.json) produces a clear negative result: required_tokens=2 for budget=1 and `ok=false`. Both exact reports are available in [examples/](examples/).
 
-## Input contract
+### Input contract
 
 | Field | Type and limits |
 | --- | --- |
@@ -91,7 +199,7 @@ When required chunks alone exceed the budget, the [flagged fixture](examples/fla
 
 The solver also caps the effective optional-candidate budget state count at two million. Required, impossible and zero-utility chunks do not expand the dynamic-programming search; the search budget is capped by the combined candidate cost.
 
-## Python API
+### Python API
 
 ```python
 import json
@@ -107,7 +215,7 @@ if result["ok"]:
 
 Use selected IDs to reconstruct context in your application's desired order. The report sorts IDs for determinism rather than imposing a prompt order.
 
-## Exit codes and scope
+### Exit codes and scope
 
 | Exit | Meaning |
 | --- | --- |
@@ -119,7 +227,7 @@ This is a budget optimization tool, not a semantic ranking model. It does not es
 
 The tests include exhaustive small-instance oracles for objective, feasibility and tie rules, along with real CLI acceptance checks.
 
-## Development and verification
+### Development and verification
 
 ```bash
 python -m unittest discover -s tests -v
@@ -130,3 +238,23 @@ python -m build
 [GitHub Actions](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml) checks builds and tests on Linux, Windows, and macOS. See [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md), and the [0BSD license](LICENSE).
 
 Issues with reproducible counterexamples are welcome; please do not share private datasets, keys, or sensitive artifacts.
+
+## Development
+
+The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[Zero-Clause BSD (0BSD)](LICENSE)
