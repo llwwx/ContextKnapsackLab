@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "budget": 10,
+    "used_tokens": 9,
+    "unused_tokens": 1,
+    "total_value": 17
+  },
+  "details": {
+    "selected": [
+      "abstract",
+      "evidence"
+    ],
+    "omitted": [
+      "full"
+    ],
+    "selected_variants": {
+      "paper": "abstract"
+    }
+  }
+}

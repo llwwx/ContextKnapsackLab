@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · Choose the full passage or its summary
+
+The full passage costs 7 tokens and the summary costs 3. Give both `"alternative_group":"paper"` to avoid selecting the same evidence twice. With a budget of 10, the summary and independent evidence yield value 17.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python contextknapsacklab.py examples/exclusive_variants.json --json
+```
+
+[Input](examples/exclusive_variants.json) · [Full report](examples/exclusive_variants.report.json) · Exit `0` · `details.selected`
+
+```json
+["abstract", "evidence"]
+```
+
+Each optional group accepts zero or one item. A required member excludes its siblings. Multiple required members in one group return review with the conflicting IDs. The exact dynamic program compares total value, then fewer tokens, then sorted IDs. Group names are supplied by the caller. The tool does not measure semantic overlap.
+
 ## Why ContextKnapsackLab?
 
 - Mandatory context exceeds the budget.
@@ -223,7 +241,7 @@ Use selected IDs to reconstruct context in your application's desired order. The
 | 1 | Required context exceeds the budget |
 | 2 | Invalid input or exact-DP limit exceeded |
 
-This is a budget optimization tool, not a semantic ranking model. It does not estimate token counts, verify that a protected chunk is sufficient, or infer utility. The optimization assumes independent indivisible chunks and additive supplied utility. The underlying knapsack algorithm is established; related tools include [ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/). This implementation focuses on mandatory context, reproducible ties, and explicit feasibility checks.
+This is a budget optimization tool, not a semantic ranking model. It does not estimate token counts, verify that a protected chunk is sufficient, or infer utility. The optimization assumes indivisible chunks and additive supplied utility, with at most one selection per declared alternative group. The underlying knapsack algorithm is established; related tools include [ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/). This implementation focuses on mandatory context, reproducible ties, and explicit feasibility checks.
 
 The tests include exhaustive small-instance oracles for objective, feasibility and tie rules, along with real CLI acceptance checks.
 

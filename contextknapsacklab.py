@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Select the most useful context within a measured token budget."""
 
 from __future__ import annotations
 
@@ -51,12 +51,46 @@ PROJECT = "ContextKnapsackLab"
 TAGLINE = "Select the most useful context within a measured token budget."
 
 
+def _select(candidates, groups, remaining):
+    """Exact multiple-choice knapsack with an implicit skip for each group."""
+    pools = {}
+    for item in sorted(candidates):
+        name = item[0]
+        group = (True, groups[name]) if name in groups else (False, name)
+        pools.setdefault(group, []).append(item)
+    cap = min(remaining, sum(max(w for _, w, _ in pool) for pool in pools.values()))
+    if len(candidates) * (cap + 1) > 2_000_000:
+        raise ValueError("input exceeds exact DP limit")
+    dp = {0: (0, ())}
+    for pool in pools.values():
+        # All variants read the same snapshot. No state can take two from a pool.
+        previous = list(dp.items())
+        for name, weight, utility in pool:
+            for cost, (value, chosen) in previous:
+                target = cost + weight
+                if target > cap:
+                    continue
+                score = value + utility
+                if target in dp and dp[target][0] > score:
+                    continue
+                ids = (
+                    chosen + (name,)
+                    if not chosen or chosen[-1] < name
+                    else tuple(sorted((*chosen, name)))
+                )
+                if target not in dp or score > dp[target][0] or ids < dp[target][1]:
+                    dp[target] = (score, ids)
+    return min(dp.items(), key=lambda item: (-item[1][0], item[0], item[1][1]))
+
+
 def analyze(data, base_dir):
     budget = integer(data["budget"], 0, 100000)
     rr = rows(data, "chunks")
     if len(rr) > 200:
         raise ValueError("input exceeds exact DP limit")
     seen = set()
+    groups = {}
+    locked = {}
     must = []
     optional = []
     for c in rr:
@@ -67,9 +101,23 @@ def analyze(data, base_dir):
         if not isinstance(k, str) or not k or k in seen or not isinstance(req, bool):
             raise ValueError("invalid chunk")
         seen.add(k)
+        if "alternative_group" in c:
+            group = c["alternative_group"]
+            if not isinstance(group, str) or not group.strip():
+                raise ValueError("alternative_group must be a nonempty string")
+            groups[k] = group
+            if req:
+                locked.setdefault(group, []).append(k)
         (must if req else optional).append((k, w, v))
     required_cost = sum(w for _, w, _ in must)
     required_value = sum(v for _, _, v in must)
+    conflicts = {g: sorted(ids) for g, ids in sorted(locked.items()) if len(ids) > 1}
+    if conflicts:
+        return report(
+            False,
+            {"budget": budget, "required_tokens": required_cost},
+            {"reason": "conflicting required alternatives", "groups": conflicts},
+        )
     if required_cost > budget:
         return report(
             False,
@@ -80,26 +128,12 @@ def analyze(data, base_dir):
     # Required chunks, impossible optional chunks and zero-utility chunks
     # do not create DP states. Positive token costs mean dropping a zero-value
     # chunk strictly improves the secondary minimum-cost objective.
-    candidates = [(k, w, v) for k, w, v in optional if w <= rem and v > 0]
-    cap = min(rem, sum(w for _, w, _ in candidates))
-    if len(candidates) * (cap + 1) > 2000000:
-        raise ValueError("input exceeds exact DP limit")
-    dp = {0: (0, ())}
-    for k, w, v in sorted(candidates):
-        for cost, (value, chosen) in list(dp.items()):
-            target = cost + w
-            if target > cap:
-                continue
-            cand = (value + v, chosen + (k,))
-            if (
-                target not in dp
-                or cand[0] > dp[target][0]
-                or (cand[0] == dp[target][0] and cand[1] < dp[target][1])
-            ):
-                dp[target] = cand
-    cost, (value, chosen) = min(dp.items(), key=lambda item: (-item[1][0], item[0], item[1][1]))
+    candidates = [
+        (k, w, v) for k, w, v in optional if w <= rem and v > 0 and groups.get(k) not in locked
+    ]
+    cost, (value, chosen) = _select(candidates, groups, rem)
     ids = sorted([k for k, _, _ in must] + list(chosen))
-    return report(
+    result = report(
         True,
         {
             "budget": budget,
@@ -109,6 +143,12 @@ def analyze(data, base_dir):
         },
         {"selected": ids, "omitted": sorted(seen - set(ids))},
     )
+
+    if groups:
+        result["details"]["selected_variants"] = {
+            groups[name]: name for name in ids if name in groups
+        }
+    return result
 
 
 def main(argv=None):
@@ -127,7 +167,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

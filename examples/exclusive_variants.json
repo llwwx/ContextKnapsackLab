@@ -1,0 +1,22 @@
+{
+  "budget": 10,
+  "chunks": [
+    {
+      "id": "full",
+      "tokens": 7,
+      "value": 10,
+      "alternative_group": "paper"
+    },
+    {
+      "id": "abstract",
+      "tokens": 3,
+      "value": 8,
+      "alternative_group": "paper"
+    },
+    {
+      "id": "evidence",
+      "tokens": 6,
+      "value": 9
+    }
+  ]
+}

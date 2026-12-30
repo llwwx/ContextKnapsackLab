@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 原文和摘要只选一份
+
+原文占 7 个 token，摘要占 3 个。为二者填写 `"alternative_group":"paper"`，避免重复选择同一证据。预算为 10 时，选择摘要和另一条独立证据可获得 17 分效用。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python contextknapsacklab.py examples/exclusive_variants.json --json
+```
+
+[完整输入](examples/exclusive_variants.json) · [完整报告](examples/exclusive_variants.report.json) · 退出码 `0` · `details.selected`
+
+```json
+["abstract", "evidence"]
+```
+
+每个互斥组可以不选，最多选一项。若组内有必选项，排除同组其他候选。组内有多个必选项时返回复核并列出冲突 ID。精确动态规划优先考虑总效用，其次是较少的 token，最后按排序后的 ID 决胜。组名由调用者提供，工具不估算语义重叠。
+
 ## 为什么用 ContextKnapsackLab
 
 - 必选内容已超预算。
@@ -223,7 +241,7 @@ if result["ok"]:
 | 1 | 必选上下文超出预算 |
 | 2 | 输入无效或超过精确动态规划上限 |
 
-这是预算优化工具，不是语义排序模型。它不计算 token、不判断受保护片段是否足够，也不预测效用。问题假设各片段独立、不可拆分，效用可加。背包算法本身为已有成熟方法；相关开源工具包括 [ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/)。本项目聚焦必选约束、确定性平局规则和明确的不可行诊断。
+这是预算优化工具，不是语义排序模型。它不计算 token、不判断受保护片段是否足够，也不预测效用。片段不可拆分，效用可加，每个已声明的互斥组至多选择一个片段。背包算法本身为已有成熟方法；相关开源工具包括 [ctxfit](https://github.com/Amarel-Taylor-Scott/ctxfit/)。本项目聚焦必选约束、确定性平局规则和明确的不可行诊断。
 
 测试包含小规模穷举 oracle（最优值、可行性、平局规则）及实际 CLI 检查。
 
