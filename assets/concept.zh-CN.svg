@@ -1,32 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>ContextKnapsackLab · 必选内容已超预算。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">必选内容已超预算。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">budget</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">10</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_tokens</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">—</text>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">used_tokens</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">10</text>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">budget</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="39.6" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_tokens</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">used_tokens</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">—</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">同一文献只能选择一个版本，再搭配独立证据</title>
+<desc id="desc">¤abstract¤ 贡献 8 分，¤evidence¤ 增加 9 分。最优组合使用 **10 个词元中的 9 个**，余下的一个词元不足以再加入其他项目。</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f5f3fc"/>
+<text x="40" y="47" font-size="29" fill="#201b30" font-weight="700">同一篇文献的两个版本</text>
+<text x="916" y="47" font-size="18" fill="#60488a" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">alternative_group = paper</text>
+<path d="M41 74L914 74" fill="none" stroke="#201b30" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.2"/>
+<text x="44" y="136" font-size="20" fill="#201b30" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">全文方案</text>
+<rect x="225" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="292" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="359" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="426" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="493" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="560" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="627" y="98" width="62" height="63" rx="3" fill="#b4a2d5"/>
+<rect x="694" y="98" width="62" height="63" rx="3" fill="#e4e1ec"/>
+<rect x="761" y="98" width="62" height="63" rx="3" fill="#e4e1ec"/>
+<rect x="828" y="98" width="62" height="63" rx="3" fill="#e4e1ec"/>
+<text x="44" y="242" font-size="20" fill="#201b30" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">选中</text>
+<rect x="225" y="204" width="62" height="63" rx="3" fill="#e6d2ff"/>
+<rect x="292" y="204" width="62" height="63" rx="3" fill="#e6d2ff"/>
+<rect x="359" y="204" width="62" height="63" rx="3" fill="#e6d2ff"/>
+<rect x="426" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="493" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="560" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="627" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="694" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="761" y="204" width="62" height="63" rx="3" fill="#ffba8b"/>
+<rect x="828" y="204" width="62" height="63" rx="3" fill="#e4e1ec"/>
+<text x="235" y="140" font-size="20" fill="#201b30" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">full</text>
+<text x="235" y="246" font-size="19" fill="#201b30" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">abstract</text>
+<text x="482" y="246" font-size="19" fill="#201b30" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">evidence</text>
+<text x="859" y="245" font-size="20" fill="#201b30" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1</text>
+<path d="M225 287L892 287" fill="none" stroke="#60488a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="227" y="318" font-size="19" fill="#201b30" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3 + 6</text>
+<text x="890" y="318" font-size="18" fill="#60488a" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">剩余 1 个词元</text>
 </svg>

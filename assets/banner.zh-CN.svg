@@ -1,28 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>ContextKnapsackLab · 给定 Token 预算与必保留项，用精确动态规划选取最大价值上下文</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">Agent 基础可靠性</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="44.3" font-weight="700" fill="#eff6ff" text-anchor="start">ContextKnapsackLab</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">给定 Token 预算与必保留项，用精确动态规划选取最大价</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">值上下文</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">budget</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">10</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">ContextKnapsackLab</title>
+<desc id="desc">在词元预算内选出总价值最高的上下文组合，避免重复选入同一来源的多个版本。</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#201b30"/>
+<text style="white-space:pre" x="40" y="53" font-size="16" fill="#e6d2ff" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">上下文    /    预算  10</text>
+<text x="38" y="131" font-size="47" fill="#fbf8f0" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">ContextKnapsackLab</text>
+<text x="42" y="182" font-size="25" fill="#fbf8f0" font-weight="500">同一来源，只选一个版本。</text>
+<text style="white-space:pre" x="43" y="237" font-size="19" fill="#ffba8b" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">总价值   8 + 9 = 17</text>
+<rect x="602" y="45" width="53" height="90" rx="7" fill="#e6d2ff"/>
+<path d="M613 61L644 61" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M613 69L634 69" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="662" y="45" width="53" height="90" rx="7" fill="#e6d2ff"/>
+<path d="M673 61L704 61" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M673 69L694 69" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="722" y="45" width="53" height="90" rx="7" fill="#e6d2ff"/>
+<path d="M733 61L764 61" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M733 69L754 69" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="782" y="45" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M793 61L824 61" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M793 69L814 69" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="842" y="45" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M853 61L884 61" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M853 69L874 69" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="602" y="142" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M613 158L644 158" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M613 166L634 166" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="662" y="142" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M673 158L704 158" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M673 166L694 166" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="722" y="142" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M733 158L764 158" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M733 166L754 166" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="782" y="142" width="53" height="90" rx="7" fill="#ffba8b"/>
+<path d="M793 158L824 158" fill="none" stroke="#201b30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M793 166L814 166" fill="none" stroke="#201b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<rect x="842" y="142" width="53" height="90" rx="7" fill="none" stroke="#b4a2d5" stroke-width="1.4"/>
+<text x="868" y="196" font-size="20" fill="#fbf8f0" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1</text>
 </svg>

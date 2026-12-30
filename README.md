@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ContextKnapsackLab · Select the most useful context within a measured token budget." width="100%">
+<img src="assets/banner.svg" alt="ContextKnapsackLab · Only one paper variant can enter the context alongside independent evidence" width="100%">
 
-**Select the most useful context within a measured token budget.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Choose the most valuable combination of context chunks without paying for multiple versions of the same source.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A seven-token passage crowds out a six-token evidence item. Choosing its three-token summary instead leaves room for **both sources**.
 
 ## One minute · Choose the full passage or its summary
 
@@ -30,13 +30,17 @@ python contextknapsacklab.py examples/exclusive_variants.json --json
 
 Each optional group accepts zero or one item. A required member excludes its siblings. Multiple required members in one group return review with the conflicting IDs. The exact dynamic program compares total value, then fewer tokens, then sorted IDs. Group names are supplied by the caller. The tool does not measure semantic overlap.
 
+<img src="assets/demo.svg" alt="exclusive_variants.json · ContextKnapsackLab terminal output and exit 0" width="100%">
+
 ## Why ContextKnapsackLab?
 
 - Mandatory context exceeds the budget.
 - A large chunk crowds out a better pair.
 - A greedy selection wastes tokens.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · budget" width="100%">
+<img src="assets/concept.svg" alt="Only one paper variant can enter the context alongside independent evidence" width="100%">
+
+`abstract` contributes 8 points and `evidence` adds 9. The optimal selection uses **9 of 10 tokens**. The unused token cannot buy another item.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 contextknapsacklab examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="ContextKnapsackLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -258,6 +260,8 @@ python -m build
 Issues with reproducible counterexamples are welcome; please do not share private datasets, keys, or sensitive artifacts.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

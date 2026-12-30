@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ContextKnapsackLab · 给定 Token 预算与必保留项，用精确动态规划选取最大价值上下文" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="ContextKnapsackLab · 同一文献只能选择一个版本，再搭配独立证据" width="100%">
 
-**给定 Token 预算与必保留项，用精确动态规划选取最大价值上下文**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**在词元预算内选出总价值最高的上下文组合，避免重复选入同一来源的多个版本。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ContextKnapsackLab/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+七个词元的全文放不下另一条六词元证据。改选三个词元的摘要，便能**同时保留两个来源**。
 
 ## 一分钟上手 · 原文和摘要只选一份
 
@@ -30,13 +30,17 @@ python contextknapsacklab.py examples/exclusive_variants.json --json
 
 每个互斥组可以不选，最多选一项。若组内有必选项，排除同组其他候选。组内有多个必选项时返回复核并列出冲突 ID。精确动态规划优先考虑总效用，其次是较少的 token，最后按排序后的 ID 决胜。组名由调用者提供，工具不估算语义重叠。
 
+<img src="assets/demo.zh-CN.svg" alt="exclusive_variants.json 的终端结果及退出码 0" width="100%">
+
 ## 为什么用 ContextKnapsackLab
 
 - 必选内容已超预算。
 - 一个大块挤掉更有价值的组合。
 - 贪心选择浪费剩余配额。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · budget" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="同一文献只能选择一个版本，再搭配独立证据" width="100%">
+
+`abstract` 贡献 8 分，`evidence` 增加 9 分。最优组合使用 **10 个词元中的 9 个**，余下的一个词元不足以再加入其他项目。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ contextknapsacklab examples/clean.json --json
 ```bash
 contextknapsacklab examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="ContextKnapsackLab 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -258,6 +260,8 @@ python -m build
 欢迎提交可独立复现的缺陷与最小测试样例；请勿附带私有数据、密钥或敏感工件。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
