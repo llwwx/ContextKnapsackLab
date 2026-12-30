@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">Only one paper variant can enter the context alongside independent evidence</title>
-<desc id="desc">¤abstract¤ contributes 8 points and ¤evidence¤ adds 9. The optimal selection uses **9 of 10 tokens**. The unused token cannot buy another item.</desc>
+<desc id="desc">abstract contributes 8 points and evidence adds 9. The optimal selection uses 9 of 10 tokens. The unused token cannot buy another item.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f5f3fc"/>
 <text x="40" y="47" font-size="29" fill="#201b30" font-weight="700">The same paper, two sizes</text>
 <text x="916" y="47" font-size="18" fill="#60488a" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">alternative_group = paper</text>
